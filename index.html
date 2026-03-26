@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勇者の黎明 ～失われし王冠の伝説～</title>
+
+<!-- ============================================
+     TikTok Pixel 設定
+     ★ 把下面的 PIXEL_ID 換成你的 TikTok Pixel ID
+     ============================================ -->
+<script>
+(function(){
+  const PIXEL_ID = 'D72D4B3C77UFTFS28HU0'; // TikTok Pixel ID
+
+  // 2) 初始化 TikTok Pixel
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+    ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+    ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+    for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+    ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};
+    ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;
+    ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};
+    var a=document.createElement("script");a.type="text/javascript";a.async=!0;a.src=r+"?sdkid="+e+"&lib="+t;
+    var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(a,s)};
+    ttq.load(PIXEL_ID);
+    ttq.page();
+  }(window, document, 'ttq');
+
+  // 3) 頁面載入 → ViewContent
+  window.addEventListener('load', function(){
+    if(typeof ttq !== 'undefined'){
+      ttq.track('ViewContent', {
+        content_name: '勇者の黎明 官網',
+        content_type: 'product'
+      });
+    }
+  });
+
+  // 存到全域方便按鈕呼叫
+  window._PIXEL_ID = PIXEL_ID;
+})();
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Noto+Serif+TC:wght@400;600;700;900&family=Zen+Dots&display=swap" rel="stylesheet">
+
+<style>
+/* ─── Reset & Variables ─── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4a833;--gold-light:#f0d060;--gold-dark:#9a7420;
+  --crimson:#c0392b;--crimson-dark:#8e1d13;
+  --bg-deep:#0a0612;--bg-mid:#130d20;--bg-card:rgba(20,12,35,0.85);
+  --text:#e8e0d0;--text-dim:#a09080;
+  --font-display:'Cinzel Decorative',serif;
+  --font-body:'Noto Serif TC',serif;
+  --font-pixel:'Zen Dots',monospace;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg-deep);line-height:1.7}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg-deep)}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:4px}
+
+/* ─── Pixel ID Banner ─── */
+.pixel-banner{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(90deg,var(--crimson-dark),var(--crimson));
+  color:#fff;text-align:center;padding:8px 16px;font-size:13px;
+  display:none;cursor:pointer;
+  font-family:var(--font-pixel);letter-spacing:1px;
+}
+.pixel-banner.show{display:block}
+.pixel-banner span{text-decoration:underline}
+
+/* ─── Navigation ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:16px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(180deg,rgba(10,6,18,0.95),transparent);
+  transition:background 0.4s;
+}
+nav.scrolled{background:rgba(10,6,18,0.97);backdrop-filter:blur(12px)}
+.nav-logo{
+  font-family:var(--font-display);font-size:18px;color:var(--gold);
+  text-shadow:0 0 20px rgba(212,168,51,0.4);
+}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{
+  color:var(--text-dim);text-decoration:none;font-size:14px;
+  letter-spacing:2px;transition:all 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+
+/* ─── Hero ─── */
+.hero{
+  position:relative;height:100vh;min-height:700px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%,rgba(90,40,120,0.3),transparent),
+    radial-gradient(ellipse 60% 50% at 20% 70%,rgba(30,60,120,0.25),transparent),
+    radial-gradient(ellipse 40% 40% at 80% 60%,rgba(192,57,43,0.15),transparent),
+    linear-gradient(180deg,var(--bg-deep),var(--bg-mid));
+}
+/* Animated particles */
+.particles{position:absolute;inset:0;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;
+  animation:float linear infinite;
+  opacity:0;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:0.6}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+/* Dragon ornament lines */
+.hero-ornament{
+  position:absolute;width:300px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.3;
+}
+.hero-ornament.top{top:25%;left:50%;transform:translateX(-50%)}
+.hero-ornament.bottom{bottom:25%;left:50%;transform:translateX(-50%)}
+
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  padding:0 20px;
+  animation:fadeUp 1.2s ease-out;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-subtitle{
+  font-family:var(--font-pixel);font-size:13px;
+  color:var(--gold);letter-spacing:6px;text-transform:uppercase;
+  margin-bottom:16px;
+  text-shadow:0 0 30px rgba(212,168,51,0.5);
+}
+.hero-title{
+  font-family:var(--font-display);font-size:clamp(36px,7vw,72px);
+  color:#fff;line-height:1.2;margin-bottom:8px;
+  text-shadow:0 4px 30px rgba(0,0,0,0.6),0 0 60px rgba(212,168,51,0.15);
+}
+.hero-title-jp{
+  font-family:var(--font-body);font-size:clamp(16px,3vw,28px);
+  color:var(--gold-light);font-weight:600;margin-bottom:24px;
+  letter-spacing:8px;
+  text-shadow:0 0 40px rgba(212,168,51,0.3);
+}
+.hero-tagline{
+  font-size:16px;color:var(--text-dim);max-width:500px;margin:0 auto 40px;
+  line-height:1.8;
+}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ─── Buttons ─── */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 36px;border:none;border-radius:2px;
+  font-family:var(--font-body);font-size:15px;font-weight:700;
+  cursor:pointer;text-decoration:none;transition:all 0.3s;
+  letter-spacing:2px;position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.btn:hover::before{opacity:1}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:var(--bg-deep);
+  box-shadow:0 4px 20px rgba(212,168,51,0.3),inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(212,168,51,0.5),inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-secondary{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--gold-dark);
+}
+.btn-secondary:hover{
+  background:rgba(212,168,51,0.1);
+  border-color:var(--gold);transform:translateY(-2px);
+}
+.btn-download{
+  background:linear-gradient(135deg,var(--crimson),var(--crimson-dark));
+  color:#fff;font-size:17px;padding:18px 48px;
+  box-shadow:0 4px 20px rgba(192,57,43,0.4);
+}
+.btn-download:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 35px rgba(192,57,43,0.6);
+}
+
+/* ─── Section commons ─── */
+section{padding:100px 20px;position:relative}
+.section-label{
+  font-family:var(--font-pixel);font-size:11px;color:var(--gold);
+  letter-spacing:6px;text-transform:uppercase;text-align:center;
+  margin-bottom:12px;
+}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(24px,4vw,40px);
+  color:#fff;text-align:center;margin-bottom:16px;
+}
+.section-desc{
+  text-align:center;color:var(--text-dim);max-width:600px;
+  margin:0 auto 60px;font-size:15px;
+}
+.container{max-width:1100px;margin:0 auto}
+
+/* Decorative divider */
+.divider{
+  width:120px;height:1px;margin:0 auto 60px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* ─── Features ─── */
+.features-section{background:var(--bg-mid)}
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.feature-card{
+  background:var(--bg-card);border:1px solid rgba(212,168,51,0.1);
+  border-radius:4px;padding:36px 28px;
+  transition:all 0.4s;position:relative;overflow:hidden;
+}
+.feature-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.feature-card:hover{
+  transform:translateY(-4px);border-color:rgba(212,168,51,0.3);
+  box-shadow:0 12px 40px rgba(0,0,0,0.4);
+}
+.feature-card:hover::before{opacity:1}
+.feature-icon{
+  font-size:36px;margin-bottom:16px;
+  filter:drop-shadow(0 0 8px rgba(212,168,51,0.4));
+}
+.feature-card h3{
+  font-family:var(--font-body);font-size:18px;font-weight:700;
+  color:var(--gold-light);margin-bottom:10px;
+}
+.feature-card p{color:var(--text-dim);font-size:14px;line-height:1.8}
+
+/* ─── Classes / Characters ─── */
+.classes-section{overflow:hidden}
+.classes-row{display:flex;gap:20px;overflow-x:auto;padding:0 20px 20px;scroll-snap-type:x mandatory}
+.class-card{
+  flex:0 0 240px;scroll-snap-align:center;
+  background:var(--bg-card);border:1px solid rgba(212,168,51,0.08);
+  border-radius:6px;padding:28px 20px;text-align:center;
+  transition:all 0.3s;
+}
+.class-card:hover{border-color:rgba(212,168,51,0.25);transform:scale(1.03)}
+.class-avatar{
+  width:80px;height:80px;margin:0 auto 16px;
+  border-radius:50%;border:2px solid var(--gold-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+  background:radial-gradient(circle,rgba(212,168,51,0.1),transparent);
+}
+.class-card h3{font-size:16px;color:var(--gold-light);margin-bottom:4px}
+.class-card .class-en{font-family:var(--font-pixel);font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-bottom:12px}
+.class-card p{font-size:13px;color:var(--text-dim);line-height:1.7}
+.stat-bar{margin-top:14px;text-align:left}
+.stat-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:var(--text-dim)}
+.stat-row .bar{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.stat-row .bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold-dark),var(--gold))}
+
+/* ─── Screenshots ─── */
+.screenshots-section{background:var(--bg-mid)}
+.screenshots-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:16px;
+}
+.screenshot{
+  aspect-ratio:16/9;border-radius:4px;overflow:hidden;
+  position:relative;cursor:pointer;
+  border:1px solid rgba(212,168,51,0.08);
+  transition:all 0.3s;
+}
+.screenshot:hover{border-color:rgba(212,168,51,0.3);transform:scale(1.02)}
+.screenshot-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;font-size:13px;color:var(--text-dim);
+}
+.screenshot-placeholder .scene-icon{font-size:48px;opacity:0.6}
+.screenshot-placeholder span{font-family:var(--font-pixel);font-size:10px;letter-spacing:2px}
+
+/* ─── Specs ─── */
+.specs-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.spec-card{
+  background:var(--bg-card);border:1px solid rgba(212,168,51,0.08);
+  border-radius:4px;padding:28px;
+}
+.spec-card h3{
+  font-family:var(--font-pixel);font-size:12px;color:var(--gold);
+  letter-spacing:3px;margin-bottom:16px;
+  padding-bottom:12px;border-bottom:1px solid rgba(212,168,51,0.15);
+}
+.spec-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px}
+.spec-row .label{color:var(--text-dim)}
+.spec-row .value{color:var(--text);font-weight:600}
+
+/* ─── Registration Form ─── */
+.register-section{
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 50%,rgba(90,40,120,0.15),transparent),
+    var(--bg-deep);
+}
+.register-box{
+  max-width:500px;margin:0 auto;
+  background:var(--bg-card);border:1px solid rgba(212,168,51,0.15);
+  border-radius:6px;padding:48px 40px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+.register-box h3{
+  font-family:var(--font-display);font-size:22px;color:var(--gold-light);
+  text-align:center;margin-bottom:8px;
+}
+.register-box .reg-sub{text-align:center;color:var(--text-dim);font-size:14px;margin-bottom:32px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;color:var(--text-dim);margin-bottom:6px;letter-spacing:1px}
+.form-group input,.form-group select{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,51,0.15);
+  border-radius:3px;color:var(--text);font-family:var(--font-body);font-size:14px;
+  transition:border-color 0.3s;
+}
+.form-group input:focus,.form-group select:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(212,168,51,0.1);
+}
+.form-group select option{background:var(--bg-deep);color:var(--text)}
+.form-check{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.form-check input[type="checkbox"]{accent-color:var(--gold);width:16px;height:16px}
+.form-check label{font-size:13px;color:var(--text-dim);cursor:pointer}
+.btn-register{width:100%;justify-content:center}
+
+/* ─── Download Section ─── */
+.download-section{
+  text-align:center;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 50%,rgba(192,57,43,0.1),transparent),
+    var(--bg-mid);
+}
+.download-box{
+  display:inline-flex;flex-direction:column;align-items:center;gap:20px;
+}
+.download-info{font-size:13px;color:var(--text-dim)}
+.download-info span{color:var(--gold);font-weight:700}
+.download-platforms{display:flex;gap:12px;margin-top:8px;justify-content:center}
+.platform-badge{
+  padding:6px 16px;border:1px solid rgba(212,168,51,0.15);border-radius:3px;
+  font-family:var(--font-pixel);font-size:10px;color:var(--text-dim);letter-spacing:2px;
+}
+
+/* ─── Footer ─── */
+footer{
+  padding:40px 20px;text-align:center;
+  border-top:1px solid rgba(212,168,51,0.08);
+  background:var(--bg-deep);
+}
+footer p{font-size:12px;color:var(--text-dim);letter-spacing:1px}
+footer .footer-links{margin-top:12px;display:flex;gap:24px;justify-content:center}
+footer .footer-links a{color:var(--text-dim);text-decoration:none;font-size:12px;transition:color 0.3s}
+footer .footer-links a:hover{color:var(--gold)}
+
+/* ─── Animations on scroll ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.8s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─── Toast notification ─── */
+.toast{
+  position:fixed;bottom:30px;right:30px;z-index:9999;
+  background:var(--bg-card);border:1px solid var(--gold-dark);
+  border-radius:6px;padding:14px 24px;
+  color:var(--gold-light);font-size:13px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.5);
+  transform:translateY(100px);opacity:0;transition:all 0.4s;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast .toast-title{font-weight:700;margin-bottom:4px;font-size:14px}
+.toast .toast-body{color:var(--text-dim)}
+
+/* ─── Mobile ─── */
+@media(max-width:768px){
+  nav{padding:12px 20px}
+  .nav-links{display:none}
+  section{padding:60px 16px}
+  .register-box{padding:32px 24px}
+  .hero-cta{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Pixel Status Banner -->
+<div class="pixel-banner" id="pixelBanner" onclick="this.classList.remove('show')">
+  ⚠️ TikTok Pixel 尚未設定 — 請在 index.html 和 thanks.html 的 <span>PIXEL_ID</span> 填入你的 ID（點擊關閉）
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-logo">勇者の黎明</div>
+  <ul class="nav-links">
+    <li><a href="#features">遊戲特色</a></li>
+    <li><a href="#classes">職業</a></li>
+    <li><a href="#screenshots">截圖</a></li>
+    <li><a href="#specs">配備需求</a></li>
+    <li><a href="#register">事前登錄</a></li>
+    <li><a href="#download">下載</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-ornament top"></div>
+  <div class="hero-ornament bottom"></div>
+  <div class="hero-content">
+    <div class="hero-subtitle">A New Legend Awaits</div>
+    <h1 class="hero-title">Dawn of Heroes</h1>
+    <div class="hero-title-jp">勇者の黎明 ～失われし王冠の伝説～</div>
+    <p class="hero-tagline">
+      傳說中的「天輝王冠」碎裂為七塊，散落世界各地。<br>
+      召集夥伴、跨越命運，踏上復興王國的壯闘旅途。
+    </p>
+    <div class="hero-cta">
+      <a href="#download" class="btn btn-primary" onclick="trackEvent('Download','click_hero_download')">⬇ 立即下載</a>
+      <a href="#register" class="btn btn-secondary">✦ 事前登錄</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-label">Game Features</div>
+    <h2 class="section-title">七大冒險核心</h2>
+    <div class="divider"></div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">⚔️</div>
+        <h3>經典回合制戰鬥</h3>
+        <p>致敬 DQ 系列的策略回合制，搭配屬性相剋與連攜技系統，每場戰鬥都是智慧的考驗。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🗺️</div>
+        <h3>開放式大地圖探索</h3>
+        <p>五大陸、超過 200 個城鎮與迷宮。從雪山到沙漠，每個角落都藏有未知的秘密與寶藏。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">👥</div>
+        <h3>12 名可操作角色</h3>
+        <p>各具特色的夥伴，擁有獨立的背景故事與專屬技能樹。組建你的最強冒險隊伍。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏰</div>
+        <h3>王國復興系統</h3>
+        <p>收復失落的城鎮、招募居民、建設設施。你的每個決策都將影響王國的命運走向。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎭</div>
+        <h3>多結局劇情分歧</h3>
+        <p>超過 80 小時的主線劇情，搭配玩家選擇驅動的分歧系統，至少 4 種不同的結局等你解鎖。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎵</div>
+        <h3>管弦樂原聲帶</h3>
+        <p>由知名作曲家操刀，60 首以上的交響樂配樂，完美烘托每一個冒險與感動的瞬間。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Character Classes -->
+<section class="classes-section" id="classes">
+  <div class="container">
+    <div class="section-label">Classes</div>
+    <h2 class="section-title">選擇你的天命</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="classes-row">
+    <div class="class-card reveal">
+      <div class="class-avatar">🗡️</div>
+      <h3>勇者</h3>
+      <div class="class-en">HERO</div>
+      <p>被天輝王冠選中的命定之人，平衡的能力與光屬性魔法。</p>
+      <div class="stat-bar">
+        <div class="stat-row"><span>攻擊</span><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+        <div class="stat-row"><span>防禦</span><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+        <div class="stat-row"><span>魔力</span><div class="bar"><div class="bar-fill" style="width:65%"></div></div></div>
+      </div>
+    </div>
+    <div class="class-card reveal">
+      <div class="class-avatar">🧙</div>
+      <h3>大魔導士</h3>
+      <div class="class-en">ARCHMAGE</div>
+      <p>操縱元素之力的學者，攻擊魔法的傷害冠絕全職業。</p>
+      <div class="stat-bar">
+        <div class="stat-row"><span>攻擊</span><div class="bar"><div class="bar-fill" style="width:30%"></div></div></div>
+        <div class="stat-row"><span>防禦</span><div class="bar"><div class="bar-fill" style="width:25%"></div></div></div>
+        <div class="stat-row"><span>魔力</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+      </div>
+    </div>
+    <div class="class-card reveal">
+      <div class="class-avatar">🛡️</div>
+      <h3>聖騎士</h3>
+      <div class="class-en">PALADIN</div>
+      <p>身著重甲的守護者，擁有最強防禦力與仇恨吸引技能。</p>
+      <div class="stat-bar">
+        <div class="stat-row"><span>攻擊</span><div class="bar"><div class="bar-fill" style="width:55%"></div></div></div>
+        <div class="stat-row"><span>防禦</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+        <div class="stat-row"><span>魔力</span><div class="bar"><div class="bar-fill" style="width:40%"></div></div></div>
+      </div>
+    </div>
+    <div class="class-card reveal">
+      <div class="class-avatar">🏹</div>
+      <h3>遊俠</h3>
+      <div class="class-en">RANGER</div>
+      <p>來自森林的狩獵高手，擅長速攻與弱點狙擊。</p>
+      <div class="stat-bar">
+        <div class="stat-row"><span>攻擊</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+        <div class="stat-row"><span>防禦</span><div class="bar"><div class="bar-fill" style="width:35%"></div></div></div>
+        <div class="stat-row"><span>魔力</span><div class="bar"><div class="bar-fill" style="width:45%"></div></div></div>
+      </div>
+    </div>
+    <div class="class-card reveal">
+      <div class="class-avatar">✨</div>
+      <h3>神官</h3>
+      <div class="class-en">PRIEST</div>
+      <p>信仰之力的傳承者，隊伍不可或缺的治癒與輔助核心。</p>
+      <div class="stat-bar">
+        <div class="stat-row"><span>攻擊</span><div class="bar"><div class="bar-fill" style="width:20%"></div></div></div>
+        <div class="stat-row"><span>防禦</span><div class="bar"><div class="bar-fill" style="width:50%"></div></div></div>
+        <div class="stat-row"><span>魔力</span><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+      </div>
+    </div>
+    <div class="class-card reveal">
+      <div class="class-avatar">🗡️</div>
+      <h3>盜賊</h3>
+      <div class="class-en">THIEF</div>
+      <p>暗影中的行者，超高迴避率與稀有道具掉落加成。</p>
+      <div class="stat-bar">
+        <div class="stat-row"><span>攻擊</span><div class="bar"><div class="bar-fill" style="width:65%"></div></div></div>
+        <div class="stat-row"><span>防禦</span><div class="bar"><div class="bar-fill" style="width:30%"></div></div></div>
+        <div class="stat-row"><span>魔力</span><div class="bar"><div class="bar-fill" style="width:35%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screenshots -->
+<section class="screenshots-section" id="screenshots">
+  <div class="container">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">冒險場景一覽</h2>
+    <div class="divider"></div>
+    <div class="screenshots-grid">
+      <div class="screenshot reveal">
+        <div class="screenshot-placeholder" style="background:linear-gradient(135deg,#1a1030,#2a1540)">
+          <div class="scene-icon">🏰</div><span>王城・黎明廣場</span>
+        </div>
+      </div>
+      <div class="screenshot reveal">
+        <div class="screenshot-placeholder" style="background:linear-gradient(135deg,#0a2030,#103040)">
+          <div class="scene-icon">🌊</div><span>蒼海神殿</span>
+        </div>
+      </div>
+      <div class="screenshot reveal">
+        <div class="screenshot-placeholder" style="background:linear-gradient(135deg,#2a1a10,#3a2510)">
+          <div class="scene-icon">🌋</div><span>炎獄火山</span>
+        </div>
+      </div>
+      <div class="screenshot reveal">
+        <div class="screenshot-placeholder" style="background:linear-gradient(135deg,#102020,#1a3030)">
+          <div class="scene-icon">🌲</div><span>精靈之森</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- System Requirements -->
+<section id="specs">
+  <div class="container">
+    <div class="section-label">System Requirements</div>
+    <h2 class="section-title">系統需求</h2>
+    <div class="divider"></div>
+    <div class="specs-grid">
+      <div class="spec-card reveal">
+        <h3>MINIMUM</h3>
+        <div class="spec-row"><span class="label">作業系統</span><span class="value">Windows 10 64-bit</span></div>
+        <div class="spec-row"><span class="label">處理器</span><span class="value">Intel i5-8400</span></div>
+        <div class="spec-row"><span class="label">記憶體</span><span class="value">8 GB RAM</span></div>
+        <div class="spec-row"><span class="label">顯示卡</span><span class="value">GTX 1050 Ti</span></div>
+        <div class="spec-row"><span class="label">儲存空間</span><span class="value">40 GB</span></div>
+        <div class="spec-row"><span class="label">DirectX</span><span class="value">Version 11</span></div>
+      </div>
+      <div class="spec-card reveal">
+        <h3>RECOMMENDED</h3>
+        <div class="spec-row"><span class="label">作業系統</span><span class="value">Windows 11 64-bit</span></div>
+        <div class="spec-row"><span class="label">處理器</span><span class="value">Intel i7-12700</span></div>
+        <div class="spec-row"><span class="label">記憶體</span><span class="value">16 GB RAM</span></div>
+        <div class="spec-row"><span class="label">顯示卡</span><span class="value">RTX 3060</span></div>
+        <div class="spec-row"><span class="label">儲存空間</span><span class="value">40 GB SSD</span></div>
+        <div class="spec-row"><span class="label">DirectX</span><span class="value">Version 12</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Registration -->
+<section class="register-section" id="register">
+  <div class="container">
+    <div class="section-label">Pre-Registration</div>
+    <h2 class="section-title">事前登錄</h2>
+    <div class="section-desc">搶先登錄即可在公測時獲得限定稱號「黎明先驅者」及 1000 寶石獎勵</div>
+    <div class="register-box reveal">
+      <h3>✦ 加入冒險 ✦</h3>
+      <p class="reg-sub">填寫以下資訊完成事前登錄</p>
+      <div id="regForm">
+        <div class="form-group">
+          <label>暱稱 / 遊戲ID</label>
+          <input type="text" id="regName" placeholder="輸入你的冒險者名稱" required>
+        </div>
+        <div class="form-group">
+          <label>電子信箱</label>
+          <input type="email" id="regEmail" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>首選職業</label>
+          <select id="regClass">
+            <option value="">— 選擇職業 —</option>
+            <option value="hero">勇者 Hero</option>
+            <option value="archmage">大魔導士 Archmage</option>
+            <option value="paladin">聖騎士 Paladin</option>
+            <option value="ranger">遊俠 Ranger</option>
+            <option value="priest">神官 Priest</option>
+            <option value="thief">盜賊 Thief</option>
+          </select>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="regAgree">
+          <label for="regAgree">我同意接收遊戲最新消息與活動通知</label>
+        </div>
+        <button class="btn btn-primary btn-register" onclick="handleRegister()">
+          ✦ 完成登錄
+        </button>
+      </div>
+      <div id="regSuccess" style="display:none;text-align:center;padding:20px 0">
+        <div style="font-size:48px;margin-bottom:16px">🎉</div>
+        <h3 style="color:var(--gold-light);margin-bottom:8px">登錄成功！</h3>
+        <p style="color:var(--text-dim);font-size:14px">你已成為第 <span id="regCount" style="color:var(--gold);font-weight:700">---</span> 位冒險者</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
+<section class="download-section" id="download">
+  <div class="container">
+    <div class="section-label">Download Now</div>
+    <h2 class="section-title">立即下載</h2>
+    <div class="section-desc">你的冒險，從這裡開始</div>
+    <div class="download-box reveal">
+      <button class="btn btn-download" onclick="handleDownload()">
+        ⬇ 下載遊戲安裝檔
+      </button>
+      <div class="download-info">
+        版本 <span>v1.0.2</span> ｜ 檔案大小 <span>12.8 GB</span> ｜ 2026.03.26 更新
+      </div>
+      <div class="download-platforms">
+        <div class="platform-badge">WINDOWS</div>
+        <div class="platform-badge">STEAM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 Dawn of Heroes — 勇者の黎明. All Rights Reserved.</p>
+  <div class="footer-links">
+    <a href="#">隱私權政策</a>
+    <a href="#">使用條款</a>
+    <a href="#">聯絡我們</a>
+    <a href="#">媒體資源</a>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-title"></div>
+  <div class="toast-body"></div>
+</div>
+
+<script>
+/* ─── Pixel Helper ─── */
+function trackEvent(eventName, description){
+  if(typeof ttq !== 'undefined'){
+    ttq.track(eventName, { description: description || '' });
+  }
+  showToast('📡 TikTok Event', eventName + ' — 已觸發');
+  console.log('[TikTok Pixel]', eventName, description);
+}
+
+/* ─── Pixel banner check ─── */
+document.addEventListener('DOMContentLoaded', function(){
+  if(window._PIXEL_ID === 'YOUR_PIXEL_ID_HERE'){
+    document.getElementById('pixelBanner').classList.add('show');
+  }
+});
+
+/* ─── Toast ─── */
+function showToast(title, body){
+  const t = document.getElementById('toast');
+  t.querySelector('.toast-title').textContent = title;
+  t.querySelector('.toast-body').textContent = body;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 3000);
+}
+
+/* ─── Registration Handler ─── */
+function handleRegister(){
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const cls = document.getElementById('regClass').value;
+  const agree = document.getElementById('regAgree').checked;
+
+  if(!name || !email){
+    showToast('⚠️ 提示', '請填寫暱稱與信箱');
+    return;
+  }
+  if(!email.includes('@')){
+    showToast('⚠️ 提示', '請輸入正確的信箱格式');
+    return;
+  }
+
+  // SubmitForm event
+  trackEvent('SubmitForm', 'pre_registration_form');
+
+  // 跳轉 thank-you 頁（CR 在那邊打）
+  setTimeout(()=>{
+    window.location.href = 'thanks.html';
+  }, 1500);
+}
+
+/* ─── Download Handler ─── */
+function handleDownload(){
+  trackEvent('Download', 'game_installer_download');
+  showToast('⬇ 下載中', '安裝檔準備下載...');
+  // 實際部署時替換為真實下載連結
+  // window.location.href = 'https://your-cdn.com/installer.exe';
+}
+
+/* ─── Scroll Reveal ─── */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=> observer.observe(el));
+
+/* ─── Nav scroll effect ─── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ─── Particles ─── */
+(function(){
+  const container = document.getElementById('particles');
+  const colors = ['rgba(212,168,51,0.6)','rgba(240,208,96,0.4)','rgba(255,255,255,0.3)','rgba(192,57,43,0.3)'];
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*4+1;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*8+6}s;
+      animation-delay:${Math.random()*6}s;
+    `;
+    container.appendChild(p);
+  }
+})();
+</script>
+
+</body>
+</html>

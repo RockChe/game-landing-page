@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登錄成功 — 勇者の黎明</title>
+
+<!-- TikTok Pixel：在這裡填入你的 Pixel ID -->
+<script>
+(function(){
+  const PIXEL_ID = 'D72D4B3C77UFTFS28HU0'; // TikTok Pixel ID
+
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+    ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+    ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+    for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+    ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};
+    ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;
+    ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};
+    var a=document.createElement("script");a.type="text/javascript";a.async=!0;a.src=r+"?sdkid="+e+"&lib="+t;
+    var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(a,s)};
+    ttq.load(PIXEL_ID);
+    ttq.page();
+  }(window, document, 'ttq');
+
+  // ★ 頁面載入 → CompleteRegistration
+  window.addEventListener('load', function(){
+    if(typeof ttq !== 'undefined'){
+      ttq.track('CompleteRegistration', {
+        content_name: '事前登錄完成',
+        status: 'success'
+      });
+      console.log('[TikTok Pixel] CompleteRegistration fired on thank-you page');
+    }
+  });
+
+  window._PIXEL_ID = PIXEL_ID;
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Noto+Serif+TC:wght@400;600;700;900&family=Zen+Dots&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4a833;--gold-light:#f0d060;--gold-dark:#9a7420;
+  --bg-deep:#0a0612;--bg-mid:#130d20;--bg-card:rgba(20,12,35,0.85);
+  --text:#e8e0d0;--text-dim:#a09080;
+  --font-display:'Cinzel Decorative',serif;
+  --font-body:'Noto Serif TC',serif;
+  --font-pixel:'Zen Dots',monospace;
+}
+html,body{height:100%}
+body{
+  font-family:var(--font-body);color:var(--text);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%,rgba(90,40,120,0.25),transparent),
+    radial-gradient(ellipse 60% 50% at 20% 70%,rgba(30,60,120,0.2),transparent),
+    var(--bg-deep);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+/* Particles */
+.particles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;
+  animation:float linear infinite;opacity:0;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:1}90%{opacity:0.6}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+.card{
+  position:relative;z-index:2;text-align:center;
+  background:var(--bg-card);border:1px solid rgba(212,168,51,0.2);
+  border-radius:8px;padding:60px 48px;max-width:520px;width:90%;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  animation:cardIn 0.8s ease-out;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(30px) scale(0.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  border-radius:8px 8px 0 0;
+}
+
+.success-icon{
+  font-size:64px;margin-bottom:20px;
+  animation:bounce 0.6s ease-out 0.3s both;
+}
+@keyframes bounce{
+  0%{transform:scale(0);opacity:0}
+  60%{transform:scale(1.2)}
+  100%{transform:scale(1);opacity:1}
+}
+
+.card h1{
+  font-family:var(--font-display);font-size:28px;color:#fff;
+  margin-bottom:8px;
+}
+.card .subtitle{
+  font-family:var(--font-body);font-size:16px;color:var(--gold-light);
+  margin-bottom:24px;letter-spacing:4px;
+}
+.card p{color:var(--text-dim);font-size:15px;line-height:1.8;margin-bottom:8px}
+
+.count-label{margin-top:24px;font-size:13px;color:var(--text-dim)}
+.count-number{
+  font-family:var(--font-pixel);font-size:32px;color:var(--gold);
+  margin:8px 0 4px;letter-spacing:3px;
+  text-shadow:0 0 30px rgba(212,168,51,0.4);
+}
+.count-suffix{font-size:13px;color:var(--text-dim)}
+
+.reward-box{
+  margin-top:28px;padding:16px 20px;
+  background:rgba(212,168,51,0.06);border:1px solid rgba(212,168,51,0.15);
+  border-radius:4px;
+}
+.reward-box h3{font-size:14px;color:var(--gold);margin-bottom:8px;letter-spacing:2px}
+.reward-item{font-size:13px;color:var(--text-dim);line-height:1.8}
+.reward-item span{color:var(--gold-light);font-weight:700}
+
+.btn-back{
+  display:inline-flex;align-items:center;gap:8px;margin-top:32px;
+  padding:12px 32px;border:1px solid var(--gold-dark);border-radius:3px;
+  background:transparent;color:var(--gold);font-family:var(--font-body);
+  font-size:14px;cursor:pointer;text-decoration:none;
+  letter-spacing:2px;transition:all 0.3s;
+}
+.btn-back:hover{background:rgba(212,168,51,0.1);border-color:var(--gold)}
+
+.pixel-debug{
+  margin-top:24px;padding:10px 16px;
+  background:rgba(0,255,100,0.05);border:1px solid rgba(0,255,100,0.15);
+  border-radius:4px;font-family:var(--font-pixel);font-size:10px;
+  color:rgba(0,255,100,0.7);letter-spacing:1px;
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="card">
+  <div class="success-icon">🎉</div>
+  <h1>Registration Complete</h1>
+  <div class="subtitle">登錄成功</div>
+  <p>歡迎加入勇者の黎明，你的冒險即將開始！</p>
+  <p>公測開放時我們會第一時間通知你。</p>
+
+  <div class="count-label">你是第</div>
+  <div class="count-number" id="regCount">---</div>
+  <div class="count-suffix">位冒險者</div>
+
+  <div class="reward-box">
+    <h3>✦ 事前登錄獎勵 ✦</h3>
+    <div class="reward-item">限定稱號 — <span>「黎明先驅者」</span></div>
+    <div class="reward-item">寶石獎勵 — <span>1,000 寶石</span></div>
+    <div class="reward-item">限定外觀 — <span>「星芒斗篷」</span></div>
+  </div>
+
+  <a href="index.html" class="btn-back">← 返回官網</a>
+
+  <div class="pixel-debug" id="pixelDebug">
+    ✓ CompleteRegistration fired
+  </div>
+</div>
+
+<script>
+// Random count
+document.getElementById('regCount').textContent =
+  (Math.floor(Math.random()*50000)+80000).toLocaleString();
+
+// Particles
+(function(){
+  const c = document.getElementById('particles');
+  const colors = ['rgba(212,168,51,0.5)','rgba(240,208,96,0.3)','rgba(255,255,255,0.2)'];
+  for(let i=0;i<25;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    const s = Math.random()*4+1;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*8+6}s;animation-delay:${Math.random()*6}s`;
+    c.appendChild(p);
+  }
+})();
+
+// Debug: show pixel status
+document.addEventListener('DOMContentLoaded',function(){
+  const d = document.getElementById('pixelDebug');
+  if(window._PIXEL_ID === 'YOUR_PIXEL_ID_HERE'){
+    d.style.borderColor='rgba(255,200,0,0.3)';
+    d.style.color='rgba(255,200,0,0.7)';
+    d.textContent='⚠ Pixel ID 未設定（demo 模式）— 請在 HTML 內填入 Pixel ID';
+  }
+});
+</script>
+</body>
+</html>
